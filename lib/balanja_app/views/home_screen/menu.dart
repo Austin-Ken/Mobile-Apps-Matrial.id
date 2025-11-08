@@ -337,13 +337,47 @@ class MenuHomeScreen extends StatelessWidget {
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
+                            child: Image.asset(
+                              'assets/logo-icommits.jpg',
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    const Text('IT Consultant', style: TextStyle(fontSize: 10)),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Column(
+                  children: [
+                    InkWell(
+                      borderRadius: BorderRadius.circular(
+                        30.0,
+                      ), // Sesuaikan dengan bentuk yang diinginkan
+                      onTap: () {},
+                      child: SizedBox(
+                        height: 65,
+                        width: 65,
+                        child: Card(
+                          surfaceTintColor: Colors.white,
+                          color: Colors.white,
+                          elevation: 10,
+                          shadowColor: Colors.black45,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
                             child: Image.asset('assets/digma.jpg'),
                           ),
                         ),
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text('IT & Digma', style: TextStyle(fontSize: 10)),
+                    const Text('Digital Marketing', style: TextStyle(fontSize: 10)),
                   ],
                 ),
               ),
@@ -379,180 +413,6 @@ class MenuHomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              // Column(
-              //   children: [
-              //     InkWell(
-              //       borderRadius: BorderRadius.circular(
-              //         30.0,
-              //       ), // Sesuaikan dengan bentuk yang diinginkan
-              //       onTap: () {},
-              //       child: SizedBox(
-              //         height: 65,
-              //         width: 65,
-              //         child: Card(
-              //           surfaceTintColor: Colors.white,
-              //           color: Colors.white,
-              //           elevation: 10,
-              //           shadowColor: Colors.black45,
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(30),
-              //           ),
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(8.0),
-              //             child: Image.asset('assets/home.png'),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //     const SizedBox(height: 2),
-              //     const Text('Rumah Tangga', style: TextStyle(fontSize: 10)),
-              //   ],
-              // ),
-              // Column(
-              //   children: [
-              //     InkWell(
-              //       borderRadius: BorderRadius.circular(
-              //         30.0,
-              //       ), // Sesuaikan dengan bentuk yang diinginkan
-              //       onTap: () {},
-              //       child: SizedBox(
-              //         height: 65,
-              //         width: 65,
-              //         child: Card(
-              //           surfaceTintColor: Colors.white,
-              //           color: Colors.white,
-              //           elevation: 10,
-              //           shadowColor: Colors.black45,
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(30),
-              //           ),
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(8.0),
-              //             child: Image.asset('assets/fashion.png'),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //     const SizedBox(height: 2),
-              //     const Text('Fashion', style: TextStyle(fontSize: 10)),
-              //   ],
-              // ),
-              // Column(
-              //   children: [
-              //     InkWell(
-              //       borderRadius: BorderRadius.circular(
-              //         30.0,
-              //       ), // Sesuaikan dengan bentuk yang diinginkan
-              //       onTap: () {},
-              //       child: SizedBox(
-              //         height: 65,
-              //         width: 65,
-              //         child: Card(
-              //           surfaceTintColor: Colors.white,
-              //           color: Colors.white,
-              //           elevation: 10,
-              //           shadowColor: Colors.black45,
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(30),
-              //           ),
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(8.0),
-              //             child: Image.asset('assets/kesehatan.png'),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //     const SizedBox(height: 2),
-              //     const Text('Kesehatan', style: TextStyle(fontSize: 10)),
-              //   ],
-              // ),
-              // Column(
-              //   children: [
-              //     InkWell(
-              //       borderRadius: BorderRadius.circular(
-              //         30.0,
-              //       ), // Sesuaikan dengan bentuk yang diinginkan
-              //       onTap: () {},
-              //       child: SizedBox(
-              //         height: 65,
-              //         width: 65,
-              //         child: Card(
-              //           surfaceTintColor: Colors.white,
-              //           color: Colors.white,
-              //           elevation: 10,
-              //           shadowColor: Colors.black45,
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(30),
-              //           ),
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(8.0),
-              //             child: Image.asset('assets/affiliate.png'),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //     const SizedBox(height: 2),
-              //     const Text('Affiliate', style: TextStyle(fontSize: 10)),
-              //   ],
-              // ),
-              // Column(
-              //   children: [
-              //     InkWell(
-              //       borderRadius: BorderRadius.circular(
-              //         30.0,
-              //       ), // Sesuaikan dengan bentuk yang diinginkan
-              //       onTap: () {},
-              //       child: SizedBox(
-              //         height: 65,
-              //         width: 65,
-              //         child: Card(
-              //           surfaceTintColor: Colors.white,
-              //           color: Colors.white,
-              //           elevation: 10,
-              //           shadowColor: Colors.black45,
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(30),
-              //           ),
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(8.0),
-              //             child: Image.asset('assets/qurban.png'),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //     const SizedBox(height: 2),
-              //     const Text('Qurban', style: TextStyle(fontSize: 10)),
-              //   ],
-              // ),
-              // Column(
-              //   children: [
-              //     InkWell(
-              //       borderRadius: BorderRadius.circular(
-              //         30.0,
-              //       ), // Sesuaikan dengan bentuk yang diinginkan
-              //       onTap: () {},
-              //       child: SizedBox(
-              //         height: 65,
-              //         width: 65,
-              //         child: Card(
-              //           surfaceTintColor: Colors.white,
-              //           color: Colors.white,
-              //           elevation: 10,
-              //           shadowColor: Colors.black45,
-              //           shape: RoundedRectangleBorder(
-              //             borderRadius: BorderRadius.circular(30),
-              //           ),
-              //           child: Padding(
-              //             padding: const EdgeInsets.all(8.0),
-              //             child: Image.asset('assets/donasi.png'),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //     const SizedBox(height: 2),
-              //     const Text('Donasi', style: TextStyle(fontSize: 10)),
-              //   ],
-              // ),
             ],
           ),
         ),
