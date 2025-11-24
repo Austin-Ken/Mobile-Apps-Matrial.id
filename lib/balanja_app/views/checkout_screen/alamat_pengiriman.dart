@@ -7,7 +7,7 @@ class AlamatPengiriman extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: dark2,
       width: MediaQuery.of(context).size.width,
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12.0),
@@ -26,7 +26,7 @@ class AlamatPengiriman extends StatelessWidget {
                 "Alamat Pengiriman",
                 style: Theme.of(
                   context,
-                ).textTheme.bodyMedium!.apply(color: Colors.black87),
+                ).textTheme.bodyMedium!.apply(color: textdark),
               ),
             ],
           ),
@@ -77,7 +77,7 @@ class AlamatPengiriman extends StatelessWidget {
                                   style: GoogleFonts.montserrat(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
-                                    color: Colors.black87,
+                                    color: textdark,
                                   ),
                                 ),
                               ),
@@ -92,7 +92,7 @@ class AlamatPengiriman extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: GoogleFonts.montserrat(
                               fontSize: 13,
-                              color: Colors.black87,
+                              color: textdark,
                             ),
                           ),
                         ],
@@ -104,7 +104,7 @@ class AlamatPengiriman extends StatelessWidget {
                         child: Icon(
                           Icons.arrow_forward_ios_rounded,
                           size: 20,
-                          color: Colors.grey[600],
+                          color: primary,
                         ),
                       ),
                     ),

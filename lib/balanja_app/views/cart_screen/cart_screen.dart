@@ -1,3 +1,4 @@
+import 'package:mobile_balanja_id/balanja_app/config/theme.dart';
 import 'package:mobile_balanja_id/balanja_app/views/cart_screen/cart_card.dart';
 import 'package:flutter/material.dart';
 
@@ -13,13 +14,15 @@ class _CartScreenState extends State<CartScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cart'),
+        title: Text('Cart', style: TextStyle(color: textdark),),
+        backgroundColor: dark,
+        iconTheme: IconThemeData(color: primary),
         actions: [
           IconButton(
             onPressed: () {},
             icon: const Icon(Icons.favorite),
             alignment: Alignment.centerRight,
-            color: Colors.white,
+            color: primary,
             padding: const EdgeInsets.only(right: 20),
             iconSize: 26,
           ),

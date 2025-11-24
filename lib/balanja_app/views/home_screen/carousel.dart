@@ -11,14 +11,17 @@ class Carousel extends StatelessWidget {
       items: listImage.map((item) {
         return SizedBox(
           // height: 100,
-          child: Image.asset(
-            item,
-            // fit: BoxFit.cover,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(15),
+            child: Image.asset(
+              item,
+              fit: BoxFit.contain,
+            ),
           ),
         );
       }).toList(),
       options: CarouselOptions(
-        height: 95,
+        height:135,
         enlargeCenterPage: true,
         autoPlay: true,
         aspectRatio: 16 / 9,

@@ -11,7 +11,7 @@ class _BelumBayarTabviewState extends State<BelumBayarTabview> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.grey[200],
+      color: dark2,
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

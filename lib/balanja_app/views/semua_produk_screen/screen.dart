@@ -29,8 +29,9 @@ class _SemuaProdukScreenState extends State<SemuaProdukScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: dark,
+        surfaceTintColor: dark,
+        iconTheme: IconThemeData(color: primary),
         centerTitle: false,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +39,7 @@ class _SemuaProdukScreenState extends State<SemuaProdukScreen> {
             Text(
               'Semua Produk',
               style: GoogleFonts.montserrat(
-                color: Colors.black87,
+                color: textdark,
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
@@ -46,7 +47,7 @@ class _SemuaProdukScreenState extends State<SemuaProdukScreen> {
             Text(
               'di Kategori dan Merek terpilih',
               style: GoogleFonts.montserrat(
-                color: Colors.black87,
+                color: textdark,
                 fontSize: 12,
               ),
             ),
@@ -55,27 +56,27 @@ class _SemuaProdukScreenState extends State<SemuaProdukScreen> {
         bottom: AppBar(
           elevation: 1,
           shadowColor: Colors.black45,
-          surfaceTintColor: Colors.white,
-          backgroundColor: Colors.white,
+          surfaceTintColor: dark,
+          backgroundColor: dark,
           automaticallyImplyLeading: false,
           title: Container(
             height: 40,
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 0),
             // width: size.width * 0.8,
             decoration: BoxDecoration(
-              color: Colors.grey[200],
+              color: Colors.grey,
               borderRadius: BorderRadius.circular(29),
             ),
             child: TextFormField(
               controller: search,
               decoration: InputDecoration(
                 hintText: 'Cari barang dan jasa',
-                hintStyle: const TextStyle(
+                hintStyle: TextStyle(
                   fontWeight: FontWeight.w500,
                   fontSize: 15,
-                  color: Colors.grey,
+                  color: dark,
                 ),
-                prefixIcon: Icon(Icons.search, color: Colors.grey[500]),
+                prefixIcon: Icon(Icons.search, color: dark),
                 suffix: SizedBox(
                   height: 28,
                   child: ElevatedButton(
@@ -113,9 +114,9 @@ class _SemuaProdukScreenState extends State<SemuaProdukScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: onRefresh,
-        backgroundColor: Colors.white,
+        backgroundColor: dark,
         child: Container(
-          color: const Color.fromARGB(96, 245, 245, 245),
+          color: dark2,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: ListView(

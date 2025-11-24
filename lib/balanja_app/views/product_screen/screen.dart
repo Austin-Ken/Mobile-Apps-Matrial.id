@@ -19,21 +19,24 @@ class _ProductScreenState extends State<ProductScreen> {
     return Stack(
       children: [
         Scaffold(
-          backgroundColor: Colors.grey[200],
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           extendBodyBehindAppBar: true,
           appBar: AppBar(
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.white,
+            backgroundColor: dark,
+            surfaceTintColor: dark,
+            iconTheme: IconThemeData(color: primary),
             shadowColor: Colors.black38,
             elevation: 10,
             title: Text(
               'Detail Produk',
-              style: GoogleFonts.montserrat(color: Colors.black),
+              style: GoogleFonts.montserrat(color: textdark),
             ),
             actions: [
               IconButton(
                 icon: const Icon(Icons.shopping_cart_outlined),
-                onPressed: () {},
+                onPressed: () {
+                  Get.to(CartScreen());
+                },
               ),
               const SizedBox(width: 15),
             ],
@@ -79,7 +82,7 @@ class _ProductScreenState extends State<ProductScreen> {
                             bottom: 1.0,
                           ),
                           width: MediaQuery.of(context).size.width,
-                          color: Colors.white,
+                          color: dark,
                           margin: const EdgeInsets.only(bottom: 9.0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +115,7 @@ class _ProductScreenState extends State<ProductScreen> {
                                 c.select != null
                                     ? '${widget.produk.nama} - ${widget.produk.varianBarang![c.select!].barang!.varian}'
                                     : '${widget.produk.nama} - ${filterId.isEmpty ? widget.produk.varianBarang![0].barang!.varian : filterId[0].barang!.varian}',
-                                style: const TextStyle(fontSize: 16),
+                                style: TextStyle(fontSize: 16, color: textdark),
                               ),
                               const SizedBox(height: 5),
                               Row(
@@ -127,7 +130,7 @@ class _ProductScreenState extends State<ProductScreen> {
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodyMedium
-                                          ?.apply(color: Colors.grey[600]),
+                                          ?.apply(color: textdark),
                                     ),
                                   ),
                                   Flexible(
@@ -135,7 +138,7 @@ class _ProductScreenState extends State<ProductScreen> {
                                     child: IconButton(
                                       onPressed: () {},
                                       icon: const Icon(Icons.share),
-                                      color: Colors.grey[600],
+                                      color: Theme.of(context).colorScheme.primary,
                                       alignment: Alignment.centerRight,
                                       iconSize: 20,
                                     ),
@@ -169,9 +172,9 @@ class _ProductScreenState extends State<ProductScreen> {
                 vertical: 8,
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: dark,
                 border: Border(
-                  top: BorderSide(color: Colors.grey[200]!, width: 1.5),
+                  top: BorderSide(color: dark2, width: 1.5),
                 ),
               ),
               child: Row(
@@ -252,7 +255,7 @@ class _ProductScreenState extends State<ProductScreen> {
       SizedBox(
         height: 300,
         child: Container(
-          color: Colors.white,
+          color: dark2,
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: ListView(
@@ -315,8 +318,8 @@ class _ProductScreenState extends State<ProductScreen> {
                                   c.select != null
                                       ? 'Stok : ${widget.produk.varianBarang![c.select!].jumlah}'
                                       : 'Stok : ${filterId.isEmpty ? widget.produk.varianBarang![0].jumlah : filterId[0].jumlah}',
-                                  style: const TextStyle(
-                                    color: Colors.grey,
+                                  style: TextStyle(
+                                    color: textdark,
                                     fontSize: 14,
                                   ),
                                 ),
@@ -350,77 +353,81 @@ class _ProductScreenState extends State<ProductScreen> {
                                                     .varianBarang![index]
                                                     .jumlah ==
                                                 0
-                                            ? Card(
-                                                color: c.select == index
-                                                    ? Colors.green[100]
-                                                    : Colors.grey[200],
-                                                surfaceTintColor: Colors.white,
-                                                elevation: 0,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(5),
-                                                  side: BorderSide(
-                                                    color: c.select == index
-                                                        ? Colors.green
-                                                        : Colors.grey[200]!,
-                                                    width: 1,
+                                            ? InkWell(
+                                              onTap: () {
+                                                c.changeSelect(index);
+                                              },
+                                              child: Card(
+                                                  color: c.select == index
+                                                      ? primary
+                                                      : dark,
+                                                  surfaceTintColor: Colors.white,
+                                                  elevation: 0,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(5),
+                                                    side: BorderSide(
+                                                      color: c.select == index
+                                                          ? primary
+                                                          : dark,
+                                                      width: 1,
+                                                    ),
                                                   ),
-                                                ),
-                                                child: Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                        left: 5,
-                                                        right: 10,
-                                                        top: 5,
-                                                      ),
-                                                  child: Row(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      ClipRRect(
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              5,
-                                                            ),
-                                                        child: Image.network(
-                                                          widget
-                                                              .produk
-                                                              .varianBarang![index]
-                                                              .barang!
-                                                              .photo![0]
-                                                              .path
-                                                              .toString(),
-                                                          height: 30,
-                                                          width: 30,
-                                                          fit: BoxFit.cover,
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                          left: 5,
+                                                          right: 10,
+                                                          top: 5,
                                                         ),
-                                                      ),
-                                                      const SizedBox(width: 10),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets.only(
-                                                              top: 5,
-                                                            ),
-                                                        child: Text(
-                                                          widget
-                                                              .produk
-                                                              .varianBarang![index]
-                                                              .barang!
-                                                              .varian!,
-                                                          softWrap: true,
-                                                          style:
-                                                              const TextStyle(
-                                                                fontSize: 12,
-                                                                color: Colors
-                                                                    .black45,
+                                                    child: Row(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                5,
                                                               ),
+                                                          child: Image.network(
+                                                            widget
+                                                                .produk
+                                                                .varianBarang![index]
+                                                                .barang!
+                                                                .photo![0]
+                                                                .path
+                                                                .toString(),
+                                                            height: 30,
+                                                            width: 30,
+                                                            fit: BoxFit.cover,
+                                                          ),
                                                         ),
-                                                      ),
-                                                    ],
+                                                        const SizedBox(width: 10),
+                                                        Padding(
+                                                          padding:
+                                                              const EdgeInsets.only(
+                                                                top: 5,
+                                                              ),
+                                                          child: Text(
+                                                            widget
+                                                                .produk
+                                                                .varianBarang![index]
+                                                                .barang!
+                                                                .varian!,
+                                                            softWrap: true,
+                                                            style:
+                                                                TextStyle(
+                                                                  fontSize: 12,
+                                                                  color: Colors.white,
+                                                                ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
                                                   ),
                                                 ),
-                                              )
+                                            )
                                             : InkWell(
                                                 onTap: () {
                                                   c.changeSelect(index);
@@ -534,7 +541,7 @@ class _ProductScreenState extends State<ProductScreen> {
                           if (c.select == null) {
                             EasyLoading.showToast('Pilih Varian');
                           } else {
-                            if (widget.produk.varianBarang![c.select!].jumlah ==
+                            if (widget.produk.varianBarang![c.select!].jumlah == //validator stok
                                 0) {
                               EasyLoading.showToast('Stok tidak tersedia');
                             } else {

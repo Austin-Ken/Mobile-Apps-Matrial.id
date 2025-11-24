@@ -23,14 +23,14 @@ class _PengumumanState extends State<Pengumuman> {
   Widget build(BuildContext context) {
     return _isVisible
         ? Card(
-            color: Colors.blue[100],
+            color: dark2,
             elevation: 0,
             margin: const EdgeInsets.symmetric(horizontal: 15),
             child: ListTile(
-              leading: Icon(Icons.info, color: Colors.blue[800]),
-              title: Text(widget.teks, style: const TextStyle(fontSize: 10)),
+              leading: Icon(Icons.info, color: primary),
+              title: Text(widget.teks, style: TextStyle(fontSize: 10, color: textdark)),
               trailing: IconButton(
-                icon: const Icon(Icons.close, size: 15),
+                icon: Icon(Icons.close, size: 15, color: primary,),
                 onPressed: () {
                   setState(() {
                     _isVisible = false;

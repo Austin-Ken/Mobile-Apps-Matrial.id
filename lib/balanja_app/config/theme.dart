@@ -2,7 +2,7 @@ import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 
 ThemeData defaultTheme(BuildContext context) {
   return ThemeData(
-    scaffoldBackgroundColor: Colors.white,
+    scaffoldBackgroundColor: const Color.fromARGB(255, 25, 25, 25),
     inputDecorationTheme: InputDecorationTheme(
       hintStyle: const TextStyle(fontWeight: FontWeight.normal),
       border: OutlineInputBorder(
@@ -43,7 +43,7 @@ ThemeData defaultTheme(BuildContext context) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
     ),
     colorScheme: ColorScheme.fromSwatch().copyWith(
-      primary: HexColor('#1A75BB'),
+      primary: HexColor('B9975B'),
       secondary: HexColor('#3453B7'),
     ),
     textTheme: TextTheme(
@@ -73,9 +73,12 @@ ThemeData defaultTheme(BuildContext context) {
   );
 }
 
-Color primary = HexColor('#1A75BB');
-Color primary2 = HexColor('#38B349');
+Color primary = HexColor('B9975B');
+Color primary2 = HexColor('B9975B');
 Color success = HexColor('#00b300');
 Color danger = HexColor('#cc0000');
 Color warning = HexColor('#FFCA00');
 Color info = HexColor('#1992ff');
+Color dark = HexColor('#212121');
+Color dark2 = HexColor('#262626');
+Color textdark = HexColor('#949492');

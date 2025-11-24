@@ -9,13 +9,13 @@ class CardSemuaProduk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
+      color: dark,
+      surfaceTintColor: dark,
       elevation: 0,
       shadowColor: Colors.black45,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
-        side: BorderSide(color: Colors.grey[300]!),
+        side: BorderSide(color: dark),
       ),
       child: InkWell(
         onTap: () {
@@ -54,7 +54,7 @@ class CardSemuaProduk extends StatelessWidget {
                     softWrap: true,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13),
+                    style: TextStyle(fontSize: 13, color: textdark),
                   ),
                   const SizedBox(height: 3.0),
                   Text(
@@ -73,9 +73,9 @@ class CardSemuaProduk extends StatelessWidget {
                       softWrap: true,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: Color.fromARGB(255, 124, 124, 124),
+                        color: textdark,
                       ),
                     ),
                   ),

@@ -7,7 +7,7 @@ class SpesifikasiProduct extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: dark2,
       child: InkWell(
         onTap: () {
           spesifikasi(
@@ -16,13 +16,13 @@ class SpesifikasiProduct extends StatelessWidget {
             produk!.varianBarang![0].barang!.berat.toString(),
           );
         },
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Spesifikasi', style: TextStyle(fontSize: 16)),
-              Icon(Icons.arrow_forward_ios_outlined, size: 14),
+              Text('Spesifikasi', style: TextStyle(fontSize: 16,color: textdark)),
+              Icon(Icons.arrow_forward_ios_outlined, size: 14, color: primary,),
             ],
           ),
         ),
@@ -36,24 +36,24 @@ void spesifikasi(String satuan, String kategori, String berat) {
     SizedBox(
       height: 250,
       child: Container(
-        color: Colors.white,
+        color: dark2,
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: ListView(
             children: [
-              const Text('Spesifikasi', style: TextStyle(fontSize: 17)),
+              Text('Spesifikasi', style: TextStyle(fontSize: 17, color: textdark)),
               const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Satuan',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color.fromARGB(255, 118, 118, 118),
+                      color: textdark,
                     ),
                   ),
-                  Text(satuan, style: const TextStyle(fontSize: 14)),
+                  Text(satuan, style: TextStyle(fontSize: 14, color: textdark)),
                 ],
               ),
               const SizedBox(height: 5),
@@ -62,14 +62,14 @@ void spesifikasi(String satuan, String kategori, String berat) {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Kategori',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color.fromARGB(255, 118, 118, 118),
+                      color: textdark,
                     ),
                   ),
-                  Text(kategori, style: const TextStyle(fontSize: 14)),
+                  Text(kategori, style: TextStyle(fontSize: 14, color: textdark)),
                 ],
               ),
               const SizedBox(height: 5),
@@ -78,14 +78,14 @@ void spesifikasi(String satuan, String kategori, String berat) {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Berat',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color.fromARGB(255, 118, 118, 118),
+                      color: textdark,
                     ),
                   ),
-                  Text('$berat Gram', style: const TextStyle(fontSize: 14)),
+                  Text('$berat Gram', style: TextStyle(fontSize: 14, color: textdark)),
                 ],
               ),
             ],

@@ -1,6 +1,8 @@
+import 'package:mobile_balanja_id/balanja_app/config/theme.dart';
 import 'package:mobile_balanja_id/balanja_app/controllers/main_controller.dart';
 import 'package:mobile_balanja_id/balanja_app/views/home_screen/screen.dart';
 import 'package:mobile_balanja_id/balanja_app/views/pesanan_screen/screen.dart';
+import 'package:mobile_balanja_id/balanja_app/views/cart_screen/cart_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -16,7 +18,7 @@ class _MainScreenState extends State<MainScreen> {
   final List<Widget> _screens = [
     const HomeScreen(),
     const PesananScreen(),
-    const HomeScreen(),
+    const CartScreen(),
     const HomeScreen(),
   ];
 
@@ -31,13 +33,14 @@ class _MainScreenState extends State<MainScreen> {
             elevation: 0,
             iconSize: 25,
             type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.white,
+            backgroundColor: dark,
             onTap: (v) {
               value.changeIndex(v);
             },
             currentIndex: value.index,
             enableFeedback: true,
             selectedItemColor: Theme.of(context).colorScheme.primary,
+            unselectedItemColor: textdark,
             items: const [
               BottomNavigationBarItem(
                 icon: Icon(Icons.home_outlined),

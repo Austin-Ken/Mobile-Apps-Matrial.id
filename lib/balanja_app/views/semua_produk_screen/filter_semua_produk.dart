@@ -11,10 +11,9 @@ class FilterSemuaProduk extends StatelessWidget {
           height: 37,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.white,
-              surfaceTintColor: Colors.white,
+              backgroundColor: dark,
+              surfaceTintColor: dark,
               elevation: 0,
-              side: BorderSide(width: 1, color: Colors.grey[300]!),
             ),
             onPressed: () {},
             child: Row(
@@ -23,7 +22,7 @@ class FilterSemuaProduk extends StatelessWidget {
                   height: 20,
                   width: 20,
                   child: Image.network(
-                    color: success,
+                    color: primary,
                     'https://cdn-icons-png.freepik.com/512/4502/4502383.png',
                   ),
                 ),
@@ -31,7 +30,7 @@ class FilterSemuaProduk extends StatelessWidget {
                 Text(
                   'Filter',
                   style: GoogleFonts.montserrat(
-                    color: Colors.black87,
+                    color: primary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -50,10 +49,9 @@ class FilterSemuaProduk extends StatelessWidget {
               height: 37,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  surfaceTintColor: Colors.white,
+                  backgroundColor: dark,
+                  surfaceTintColor: dark,
                   elevation: 0,
-                  side: BorderSide(width: 1, color: Colors.grey[300]!),
                 ),
                 onPressed: () {
                   Get.to(
@@ -71,7 +69,7 @@ class FilterSemuaProduk extends StatelessWidget {
                       //     ? 'Pilih Gerai'
                       //     : GetStorage().read('nama_toko')!,
                       style: GoogleFonts.montserrat(
-                        color: Colors.black87,
+                        color: primary2,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

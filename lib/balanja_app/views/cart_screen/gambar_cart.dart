@@ -9,12 +9,12 @@ class CartImage extends StatelessWidget {
       width: 100,
       height: double.maxFinite,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         color: Colors.red,
         image: const DecorationImage(
             fit: BoxFit.cover,
             image: NetworkImage(
-                'https://www.bhinneka.com/blog/wp-content/uploads/2021/10/Cumal-Cemil-Paper-Pouch-Packaging-Mockup-1536x1152.jpg')),
+                'http://api.matrial.id/barang/photo/1763453329pasir.jpg')),
       ),
     );
   }

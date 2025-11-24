@@ -19,7 +19,7 @@ class VariantSection extends StatelessWidget {
     return Container(
       width: MediaQuery.of(context).size.width,
       padding: const EdgeInsets.symmetric(vertical: 10.0),
-      color: Colors.white,
+      color: dark,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -34,7 +34,7 @@ class VariantSection extends StatelessWidget {
                     'Varian Produk',
                     style: Theme.of(
                       context,
-                    ).textTheme.bodyMedium!.apply(color: Colors.black87),
+                    ).textTheme.bodyMedium!.apply(color: textdark),
                   ),
                 ),
                 // Flexible(

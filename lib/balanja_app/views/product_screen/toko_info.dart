@@ -8,7 +8,7 @@ class TokoInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: dark,
       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 11.0),
       width: MediaQuery.of(context).size.width,
       child: Column(
@@ -47,7 +47,7 @@ class TokoInfo extends StatelessWidget {
                             maxLines: 2,
                             style: Theme.of(
                               context,
-                            ).textTheme.titleMedium?.apply(color: Colors.black),
+                            ).textTheme.titleMedium?.apply(color: textdark),
                           ),
                         ],
                       ),
@@ -57,7 +57,7 @@ class TokoInfo extends StatelessWidget {
                         softWrap: true,
                         style: Theme.of(
                           context,
-                        ).textTheme.bodyMedium?.apply(color: Colors.black54),
+                        ).textTheme.bodyMedium?.apply(color: textdark),
                       ),
                     ],
                   ),
@@ -115,14 +115,16 @@ class TokoInfo extends StatelessWidget {
                         softWrap: true,
                         style: Theme.of(
                           context,
-                        ).textTheme.bodyMedium?.apply(color: Colors.black54),
+                        ).textTheme.bodyMedium?.apply(color: textdark),
                       ),
                     ],
                   ),
                 ],
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  Get.to(TokoScreen());
+                },
                 style: TextButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(15),

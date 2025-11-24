@@ -1,3 +1,4 @@
+import 'package:mobile_balanja_id/balanja_app/config/theme.dart';
 import 'package:mobile_balanja_id/balanja_app/services/transaksi_service.dart';
 import 'package:mobile_balanja_id/balanja_app/utils/loading.dart';
 import 'package:mobile_balanja_id/balanja_app/views/pesanan_screen/dikirim_card.dart';
@@ -9,7 +10,7 @@ class DikirimTabview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.grey[200],
+      color: dark2,
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

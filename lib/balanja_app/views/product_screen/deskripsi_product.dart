@@ -11,7 +11,7 @@ class DeskripsiProduct extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 2000),
       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 0),
-      color: Colors.white,
+      color: dark2,
       width: MediaQuery.of(context).size.width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -21,7 +21,7 @@ class DeskripsiProduct extends StatelessWidget {
             'Deskripsi Produk',
             style: Theme.of(
               context,
-            ).textTheme.bodyMedium!.apply(color: Colors.black87),
+            ).textTheme.bodyMedium!.apply(color: textdark),
           ),
           const SizedBox(height: 5),
           Text(
@@ -30,7 +30,7 @@ class DeskripsiProduct extends StatelessWidget {
                 : produk!.varianBarang![0].barang!.deskripsi.toString(),
             style: Theme.of(
               context,
-            ).textTheme.bodySmall!.apply(color: Colors.black54),
+            ).textTheme.bodySmall!.apply(color: textdark),
           ),
           const SizedBox(height: 15),
         ],

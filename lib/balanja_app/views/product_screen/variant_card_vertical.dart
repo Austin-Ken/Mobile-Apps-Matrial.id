@@ -22,13 +22,13 @@ class VariantCardVertical extends StatelessWidget {
     return SizedBox(
       width: 90,
       child: Card(
-        color: c.select == index ? Colors.green[100] : Colors.white,
+        color: c.select == index ? primary : dark2,
         surfaceTintColor: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),
           side: BorderSide(
-            color: c.select == index ? Colors.green : Colors.grey[400]!,
+            color: c.select == index ? primary : textdark,
             width: 1,
           ),
         ),
@@ -69,16 +69,16 @@ class VariantCardVertical extends StatelessWidget {
                       softWrap: true,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 11),
+                      style: TextStyle(fontSize: 11, color: Colors.white),
                     ),
                     Text(
                       'Stok : $stok',
                       softWrap: true,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: Color.fromARGB(255, 124, 124, 124),
+                        color: Colors.white,
                       ),
                     ),
                   ],

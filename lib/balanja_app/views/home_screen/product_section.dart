@@ -28,7 +28,7 @@ class ProductSection extends StatelessWidget {
                 flex: 2,
                 child: Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: TextStyle(fontWeight: FontWeight.w600, color: textdark),
                 ),
               ),
               Flexible(
@@ -74,9 +74,12 @@ class ProductSection extends StatelessWidget {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return SizedBox(
                 height: 160,
-                child: Center(
-                  child: CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation(primary),
+                child: Container(
+                  color: dark,
+                  child: Center(
+                    child: CircularProgressIndicator(
+                      valueColor: AlwaysStoppedAnimation(primary),
+                    ),
                   ),
                 ),
               );
@@ -93,6 +96,7 @@ class ProductSection extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return Container(
                       margin: EdgeInsets.only(left: index == 0 ? 12.0 : 0),
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       width: 160,
                       child: ProductCardVertical(produk: snapshot.data![index]),
                     );

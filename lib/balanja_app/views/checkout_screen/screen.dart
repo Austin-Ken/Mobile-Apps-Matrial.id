@@ -15,14 +15,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: dark,
+        surfaceTintColor: dark,
         shadowColor: Colors.black38,
         elevation: 3,
         centerTitle: true,
         title: Text(
           'Checkout',
-          style: GoogleFonts.montserrat(color: Colors.black),
+          style: GoogleFonts.montserrat(color: textdark),
         ),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini

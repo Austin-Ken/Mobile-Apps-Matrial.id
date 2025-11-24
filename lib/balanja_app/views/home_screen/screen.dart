@@ -2,6 +2,7 @@ import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 import 'package:mobile_balanja_id/balanja_app/views/notifikasi_screen/screen.dart';
 import 'package:mobile_balanja_id/balanja_app/views/profile_screen/screen.dart';
 
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
@@ -10,31 +11,37 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       body: RefreshIndicator(
         color: primary,
-        backgroundColor: Colors.white,
+        backgroundColor: dark2,
         onRefresh: () async {
           await Future.delayed(const Duration(seconds: 1));
           GetProduk.to.refreshState();
-          // GetProduk.to.inisialState();
         },
         child: CustomScrollView(
           slivers: [
             SliverAppBar(
-              backgroundColor: Colors.white,
-              surfaceTintColor: Colors.white,
+              backgroundColor: dark,
+              surfaceTintColor: dark,
               floating: true,
               pinned: true,
               snap: false,
               centerTitle: false,
               title: SizedBox(
                 height: 110,
-                child: Image.asset(
-                  'assets/balanja-logo.png',
-                  fit: BoxFit.contain,
+                width: 160,
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    left: 5,
+                  ),
+                  child: Image.asset(
+                    'assets/matrial.id-barbg.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.centerLeft,
+                  ),
                 ),
               ),
               actions: [
                 IconButton(
-                  icon: Icon(Icons.notifications_none, color: Colors.blue[800]),
+                  icon: Icon(Icons.notifications_none, color: primary),
                   onPressed: () {
                     Get.to(const NotifikasiScreen());
                   },
@@ -42,7 +49,7 @@ class HomeScreen extends StatelessWidget {
                 IconButton(
                   icon: Icon(
                     Icons.person_outline_outlined,
-                    color: Colors.blue[800],
+                    color: primary,
                   ),
                   onPressed: () {
                     Get.to(const ProfileScreen());
@@ -53,69 +60,64 @@ class HomeScreen extends StatelessWidget {
               bottom: AppBar(
                 elevation: 2,
                 shadowColor: Colors.black45,
-                surfaceTintColor: Colors.white,
-                backgroundColor: Colors.white,
-                title: Container(
-                  height: 40,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 0,
-                  ),
-                  // width: size.width * 0.8,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(29),
-                  ),
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Cari barang dan jasa',
-                      hintStyle: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 15,
-                        color: Colors.grey,
-                      ),
-                      prefixIcon: Icon(Icons.search, color: Colors.grey[500]),
-                      suffix: SizedBox(
-                        height: 28,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: primary,
-                            elevation: 0,
-                          ),
-                          onPressed: () {},
-                          child: const Text(
-                            'Cari',
-                            style: TextStyle(color: Colors.white),
+                surfaceTintColor: dark,
+                backgroundColor: dark,
+                title: Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: dark2,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            decoration: InputDecoration(
+                              hintText: 'Cari produk...',
+                              hintStyle: TextStyle(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 15,
+                                color: textdark,
+                              ),
+                              border: InputBorder.none,
+                              contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 8, horizontal: 10),
+                            ),
                           ),
                         ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          width: 0,
-                          color: Colors.transparent,
+                        Container(
+                          decoration: BoxDecoration(
+                            color: primary,
+                            borderRadius: const BorderRadius.only(
+                              topRight: Radius.circular(20),
+                              bottomRight: Radius.circular(20),
+                            ),
+                          ),
+                          child: IconButton(
+                            icon: Icon(
+                              Icons.search,
+                              color: dark,
+                              size: 24,
+                            ),
+                            onPressed: () {
+
+                            },
+                          ),
                         ),
-                        borderRadius: BorderRadius.circular(25.0),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          width: 0,
-                          color: Colors.transparent,
-                        ),
-                        borderRadius: BorderRadius.circular(25.0),
-                      ),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
-            // Other Sliver Widgets
             SliverList(
               delegate: SliverChildListDelegate([
                 const Carousel(
                   listImage: [
-                    'assets/banner/bannerbalanja1.png',
-                    'assets/banner/bannerbalanja2.png',
-                    'assets/banner/bannerbalanja3.png',
+                    'assets/banner/bannermatrial1.jpg',
+                    'assets/banner/bannermatrial2.jpeg',
                   ],
                 ),
                 const SizedBox(height: 10.0),
@@ -134,7 +136,6 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 const SizedBox(height: 7),
-
                 const Pengumuman(
                   teks:
                       'Layanan transaksi sengan Bank BCA dan tarik saldo ke rekening BCA tidak dapat dilakukan pada 4 Februrari 2024 pukul 01:00-04:00 WIB.',
@@ -149,9 +150,6 @@ class HomeScreen extends StatelessWidget {
                       'https://www.tanamduit.com/wp-content/uploads/2021/08/promo-linkaja-kemerdekaan-blog-banner.png',
                 ),
                 const SizedBox(height: 20.0),
-                // const ProductSection(
-                //   title: 'Untuk Kamu',
-                // ),
               ]),
             ),
           ],
@@ -160,6 +158,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
 
 Future<void> loadToko() async {
   await Future.delayed(const Duration(seconds: 1));

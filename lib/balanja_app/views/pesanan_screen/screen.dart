@@ -19,7 +19,7 @@ class _PesananScreenState extends State<PesananScreen> {
           title: Text(
             'Pesanan Kamu',
             // '${GetStorage().read('member_id')}',
-            style: GoogleFonts.montserrat(color: Colors.black),
+            style: GoogleFonts.montserrat(color: textdark),
           ),
           centerTitle: true,
           iconTheme: IconThemeData(color: primary),
@@ -29,12 +29,14 @@ class _PesananScreenState extends State<PesananScreen> {
           //     Get.offAll(const MainScreen());
           //   },
           // ),
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
+          backgroundColor: dark,
+          surfaceTintColor: dark,
           shape: Border(bottom: BorderSide(color: Colors.grey[300]!)),
           bottom: TabBar(
             isScrollable: true,
-            indicatorColor: Colors.blue[800],
+            indicatorColor: primary,
+            labelColor: primary,
+            unselectedLabelColor: textdark,
             labelStyle: Theme.of(
               context,
             ).textTheme.bodySmall?.apply(color: primary),

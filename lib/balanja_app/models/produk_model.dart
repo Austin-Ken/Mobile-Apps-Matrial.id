@@ -24,8 +24,9 @@ class Produk {
     id = json['id'];
     gudangId = json['gudang_id'];
     memberId = json['member_id'];
-    nama = json['nama'];
-    slug = json['slug'];
+    nama = json['nama'] is String ? json['nama'] : null;
+    slug = json['slug'] is String ? json['slug'] : null;
+
     if (json['photo'] != null) {
       photo = <Photo>[];
       json['photo'].forEach((v) {
@@ -80,9 +81,9 @@ class Photo {
   Photo.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     barangId = json['barang_id'];
-    photo = json['photo'];
+    photo = json['photo'] is String ? json['photo'] : null;
     tipe = json['tipe'];
-    path = json['path'];
+    path = json['path'] is String ? json['path'] : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -157,7 +158,8 @@ class Tipe {
 
   Tipe.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    nama = json['nama'];
+    // Pengecekan tipe aman untuk String
+    nama = json['nama'] is String ? json['nama'] : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -176,7 +178,8 @@ class Satuan {
 
   Satuan.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    satuan = json['satuan'];
+    // Pengecekan tipe aman untuk String
+    satuan = json['satuan'] is String ? json['satuan'] : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -223,13 +226,16 @@ class VarianBarang {
     barangId = json['barang_id'];
     jumlah = json['jumlah'];
     memberId = json['member_id'];
-    konversiKet = json['konversi_ket'];
+    konversiKet = json['konversi_ket'] is String ? json['konversi_ket'] : null;
+
     barang = json['barang'] != null ? Barang.fromJson(json['barang']) : null;
     gudang = json['gudang'] != null ? Gudang.fromJson(json['gudang']) : null;
     blok = json['blok'] != null ? Blok.fromJson(json['blok']) : null;
-    palet = json['palet'];
-    rak = json['rak'];
-    laci = json['laci'];
+
+    palet = json['palet'] is String ? json['palet'] : null;
+    rak = json['rak'] is String ? json['rak'] : null;
+    laci = json['laci'] is String ? json['laci'] : null;
+    
     harga = json['harga'];
   }
 
@@ -297,8 +303,8 @@ class Barang {
   Satuan? satuan;
   Kategori? kategori;
   List<HargaJual>? hargaJual;
-  List<Null>? jenisPenyakit;
-  List<Null>? layananEkspedisi;
+  List<dynamic>? jenisPenyakit; 
+  List<dynamic>? layananEkspedisi; 
   List<Konversi>? konversi;
   List<Photo>? photo;
 
@@ -349,22 +355,34 @@ class Barang {
   Barang.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     idSatuan = json['id_satuan'];
-    kode = json['kode'];
-    nama = json['nama'];
-    varian = json['varian'];
+    kode = json['kode'] is String ? json['kode'] : null;
+    nama = json['nama'] is String ? json['nama'] : null;
+    varian = json['varian'] is String ? json['varian'] : null;
+    
     jenis = json['jenis'];
-    headId = json['head_id'];
-    generik = json['generik'];
+    
+    headId = json['head_id'] is String ? json['head_id'] : null;
+    generik = json['generik'] is String ? json['generik'] : null;
+    
     narkotik = json['narkotik'];
-    klasifikasiUsia = json['klasifikasi_usia'];
+    
+    klasifikasiUsia =
+        json['klasifikasi_usia'] is String ? json['klasifikasi_usia'] : null;
+    
     milik = json['milik'];
     kelompokId = json['kelompok_id'];
     jenisObat = json['jenis_obat'];
-    expireDate = json['expire_date'];
+    
+    expireDate = json['expire_date'] is String ? json['expire_date'] : null;
+    
     kondisi = json['kondisi'];
-    deskripsi = json['deskripsi'];
+    
+    deskripsi = json['deskripsi'] is String ? json['deskripsi'] : null;
+    
     minPesanan = json['min_pesanan'];
-    berat = json['berat'];
+    
+    berat = json['berat'] is String ? json['berat'] : null;
+    
     panjang = json['panjang'];
     lebar = json['lebar'];
     tinggi = json['tinggi'];
@@ -372,21 +390,27 @@ class Barang {
     statusOrder = json['status_order'];
     waktuPreorder = json['waktu_preorder'];
     publish = json['publish'];
-    kandungan = json['kandungan'];
-    noBatch = json['no_batch'];
+    
+    kandungan = json['kandungan'] is String ? json['kandungan'] : null;
+    noBatch = json['no_batch'] is String ? json['no_batch'] : null;
+    
     isConsignment = json['is_consignment'];
     isPreOrder = json['is_pre_order'];
     preOrderDay = json['pre_order_day'];
     memberId = json['member_id'];
+    isConsignment = json['is_consignment']; // Duplikat field, tapi biarkan sesuai aslinya
     showToOthers = json['show_to_others'];
-    slug = json['slug'];
+    slug = json['slug'] is String ? json['slug'] : null;
+    
     if (json['varian_item'] != null) {
       varianItem = <VarianItem>[];
       json['varian_item'].forEach((v) {
         varianItem!.add(VarianItem.fromJson(v));
       });
     }
-    share = json['share'];
+    
+    share = json['share'] is String ? json['share'] : null;
+    
     satuan = json['satuan'] != null ? Satuan.fromJson(json['satuan']) : null;
     kategori =
         json['kategori'] != null ? Kategori.fromJson(json['kategori']) : null;
@@ -396,18 +420,10 @@ class Barang {
         hargaJual!.add(HargaJual.fromJson(v));
       });
     }
-    // if (json['jenis_penyakit'] != null) {
-    //   jenisPenyakit = <Null>[];
-    //   json['jenis_penyakit'].forEach((v) {
-    //     jenisPenyakit!.add(new Null.fromJson(v));
-    //   });
-    // }
-    // if (json['layanan_ekspedisi'] != null) {
-    //   layananEkspedisi = <Null>[];
-    //   json['layanan_ekspedisi'].forEach((v) {
-    //     layananEkspedisi!.add(new Null.fromJson(v));
-    //   });
-    // }
+    
+    jenisPenyakit = json['jenis_penyakit'] as List<dynamic>?;
+    layananEkspedisi = json['layanan_ekspedisi'] as List<dynamic>?;
+
     if (json['konversi'] != null) {
       konversi = <Konversi>[];
       json['konversi'].forEach((v) {
@@ -470,14 +486,6 @@ class Barang {
     if (hargaJual != null) {
       data['harga_jual'] = hargaJual!.map((v) => v.toJson()).toList();
     }
-    // if (this.jenisPenyakit != null) {
-    //   data['jenis_penyakit'] =
-    //       this.jenisPenyakit!.map((v) => v.toJson()).toList();
-    // }
-    // if (this.layananEkspedisi != null) {
-    //   data['layanan_ekspedisi'] =
-    //       this.layananEkspedisi!.map((v) => v.toJson()).toList();
-    // }
     if (konversi != null) {
       data['konversi'] = konversi!.map((v) => v.toJson()).toList();
     }
@@ -509,10 +517,11 @@ class VarianItem {
   VarianItem.fromJson(Map<String, dynamic> json) {
     barangId = json['barang_id'];
     satuanId = json['satuan_id'];
-    kode = json['kode'];
-    noBatch = json['no_batch'];
-    varian = json['varian'];
-    expireDate = json['expire_date'];
+    kode = json['kode'] is String ? json['kode'] : null;
+    noBatch = json['no_batch'] is String ? json['no_batch'] : null;
+    varian = json['varian'] is String ? json['varian'] : null;
+    expireDate = json['expire_date'] is String ? json['expire_date'] : null;
+    
     harga = json['harga'];
   }
 
@@ -537,7 +546,7 @@ class Kategori {
 
   Kategori.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    kategori = json['kategori'];
+    kategori = json['kategori'] is String ? json['kategori'] : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -609,16 +618,20 @@ class Gudang {
   Gudang.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     jenis = json['jenis'];
-    namaGudang = json['nama_gudang'];
-    alamat = json['alamat'];
-    keterangan = json['keterangan'];
+    namaGudang = json['nama_gudang'] is String ? json['nama_gudang'] : null;
+    alamat = json['alamat'] is String ? json['alamat'] : null;
+    keterangan = json['keterangan'] is String ? json['keterangan'] : null;
+
     ruteId = json['rute_id'];
     memberId = json['member_id'];
-    sebagai = json['sebagai'];
+    
+    sebagai = json['sebagai'] is String ? json['sebagai'] : null;
+    
     member = json['member'] != null ? Member.fromJson(json['member']) : null;
-    karyawan = json['karyawan'];
-    kendaraan = json['kendaraan'];
-    rute = json['rute'];
+    
+    karyawan = json['karyawan'] is String ? json['karyawan'] : null;
+    kendaraan = json['kendaraan'] is String ? json['kendaraan'] : null;
+    rute = json['rute'] is String ? json['rute'] : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -689,31 +702,39 @@ class Member {
 
   Member.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    namaLengkap = json['nama_lengkap'];
+    namaLengkap = json['nama_lengkap'] is String ? json['nama_lengkap'] : null;
+    
     jk = json['jk'];
-    noHp = json['no_hp'];
-    email = json['email'];
+    
+    noHp = json['no_hp'] is String ? json['no_hp'] : null;
+    email = json['email'] is String ? json['email'] : null;
+    
     provinsiId = json['provinsi_id'];
     kabKotaId = json['kab_kota_id'];
     kecamatanId = json['kecamatan_id'];
     kelurahanId = json['kelurahan_id'];
-    sebagai = json['sebagai'];
+    
+    sebagai = json['sebagai'] is String ? json['sebagai'] : null;
+    
     status = json['status'];
-    alamat = json['alamat'];
-    sellerid = json['sellerid'];
-    card = json['card'];
-    ig = json['ig'];
-    wa = json['wa'];
+    
+    alamat = json['alamat'] is String ? json['alamat'] : null;
+    sellerid = json['sellerid'] is String ? json['sellerid'] : null;
+    card = json['card'] is String ? json['card'] : null;
+    ig = json['ig'] is String ? json['ig'] : null;
+    wa = json['wa'] is String ? json['wa'] : null;
+    
     if (json['wilayah'] != null) {
       wilayah = <Wilayah>[];
       json['wilayah'].forEach((v) {
         wilayah!.add(Wilayah.fromJson(v));
       });
     }
-    provinsi = json['provinsi'];
-    kabKota = json['kab_kota'];
-    kecamatan = json['kecamatan'];
-    kelurahan = json['kelurahan'];
+    
+    provinsi = json['provinsi'] is String ? json['provinsi'] : null;
+    kabKota = json['kab_kota'] is String ? json['kab_kota'] : null;
+    kecamatan = json['kecamatan'] is String ? json['kecamatan'] : null;
+    kelurahan = json['kelurahan'] is String ? json['kelurahan'] : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -768,7 +789,7 @@ class Cabang {
   String? namaTeritori;
   String? keterangan;
   String? namaKota;
-  List<Null>? anggota;
+  List<dynamic>? anggota; // Diubah dari List<Null>? menjadi List<dynamic>?
 
   Cabang(
       {this.namaCabang,
@@ -778,16 +799,12 @@ class Cabang {
       this.anggota});
 
   Cabang.fromJson(Map<String, dynamic> json) {
-    namaCabang = json['nama_cabang'];
-    namaTeritori = json['nama_teritori'];
-    keterangan = json['keterangan'];
-    namaKota = json['nama_kota'];
-    // if (json['anggota'] != null) {
-    //   anggota = <Null>[];
-    //   json['anggota'].forEach((v) {
-    //     anggota!.add(new Null.fromJson(v));
-    //   });
-    // }
+    namaCabang = json['nama_cabang'] is String ? json['nama_cabang'] : null;
+    namaTeritori = json['nama_teritori'] is String ? json['nama_teritori'] : null;
+    keterangan = json['keterangan'] is String ? json['keterangan'] : null;
+    namaKota = json['nama_kota'] is String ? json['nama_kota'] : null;
+    
+    anggota = json['anggota'] as List<dynamic>?;
   }
 
   Map<String, dynamic> toJson() {
@@ -796,9 +813,6 @@ class Cabang {
     data['nama_teritori'] = namaTeritori;
     data['keterangan'] = keterangan;
     data['nama_kota'] = namaKota;
-    // if (this.anggota != null) {
-    //   data['anggota'] = this.anggota!.map((v) => v.toJson()).toList();
-    // }
     return data;
   }
 }
@@ -822,10 +836,10 @@ class Blok {
   Blok.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     gudangId = json['gudang_id'];
-    blok = json['blok'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
-    deletedAt = json['deleted_at'];
+    blok = json['blok'] is String ? json['blok'] : null;
+    createdAt = json['created_at'] is String ? json['created_at'] : null;
+    updatedAt = json['updated_at'] is String ? json['updated_at'] : null;
+    deletedAt = json['deleted_at'] is String ? json['deleted_at'] : null;
   }
 
   Map<String, dynamic> toJson() {
