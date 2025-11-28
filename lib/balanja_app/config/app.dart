@@ -7,9 +7,10 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       theme: defaultTheme(context),
+      // darkTheme: ThemeData.dark(), // Tema gelap
       // theme: ThemeData.dark(),
       debugShowCheckedModeBanner: false,
-      title: 'Balanja.id',
+      title: 'Matrial.id',
       home: const SplashScreen(),
       builder: EasyLoading.init(),
     );

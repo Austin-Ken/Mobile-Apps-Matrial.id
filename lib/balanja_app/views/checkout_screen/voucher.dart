@@ -1,14 +1,13 @@
 import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 
 class Voucher extends StatelessWidget {
-  const Voucher({Key? key}) : super(key: key);
+  const Voucher({super.key});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
         Get.defaultDialog(
-          backgroundColor: Colors.white,
           title: 'Voucher',
           content: const Center(
             child: Text(
@@ -39,10 +38,7 @@ class Voucher extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              const Text(
-                'Voucher Balanja',
-                style: TextStyle(color: Colors.black87),
-              ),
+              const Text('Voucher Balanja'),
             ],
           ),
           Icon(

@@ -42,8 +42,6 @@ class AuthController extends GetConnect {
             barrierDismissible: false,
             barrierColor: Colors.black.withOpacity(0.2),
             AlertDialog(
-              backgroundColor: Colors.white,
-              surfaceTintColor: Colors.white,
               title: const Text('Login Gagal!'),
               content: const Text('Akun tidak ditemukan!'),
               actions: [
@@ -124,8 +122,6 @@ class AuthController extends GetConnect {
           barrierDismissible: false,
           barrierColor: Colors.black.withOpacity(0.2),
           AlertDialog(
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.white,
             title: const Text('Daftar Gagal!'),
             content: Text('${conn.body}'),
             actions: [

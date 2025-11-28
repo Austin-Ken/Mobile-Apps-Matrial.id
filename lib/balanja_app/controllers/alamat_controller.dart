@@ -12,6 +12,16 @@ class AlamatController extends GetxController {
   int? selectKelurahan;
   var selectedJenisALamat = 'Pilih Jenis Alamat'.obs;
 
+  // Daftar item dropdown
+  final List<String> genderList = ["Laki-laki", "Perempuan"];
+
+  // Nilai yang dipilih
+  RxString selectedGender = "".obs;
+
+  void setGender(String value) {
+    selectedGender.value = value;
+  }
+
   void changeJenisAlamat(String newOption) {
     selectedJenisALamat.value = newOption;
   }
@@ -146,21 +156,25 @@ class AlamatController extends GetxController {
     required String catatan,
     required String lat,
     required String long,
+    required String kodepos,
+    required String jenisKelamin,
   }) async {
     var body = {
       "member_id": GetStorage().read('member_id'),
-      "label_alamat": labelAlamat, // OPTIONAL
+      "label_alamat": labelAlamat,
       "provinsi_id": idProvinsi,
       "kab_kota_id": idKabKot,
       "kecamatan_id": idKecamatan,
-      "desa_id": idKelurahan, // OPTIONAL
+      "desa_id": idKelurahan,
       "alamat": detailAlamat,
       "nomor_kontak": nomorHp,
       "nama_kontak": namaLengkap,
-      "jenis_alamat": 'utama', // PILIHAN "utama" "toko" "retur"
-      "catatan": catatan, // OPTIONAL
+      "jenis_kelamin": jenisKelamin,
+      "jenis_alamat": "utama",
+      "catatan": catatan,
       "latitude": lat,
       "longitude": long,
+      "postal_code": kodepos,
     };
 
     EasyLoading.show(status: 'Loading...');
@@ -177,7 +191,7 @@ class AlamatController extends GetxController {
     );
     if (conn.statusCode == 200) {
       EasyLoading.showSuccess('Alamat Tersimpan');
-      Get.back();
+      Get.back(result: 'success');
     } else if (conn.statusCode == null) {
       EasyLoading.showInfo('Perbaiki Koneksi Internet');
     } else if (conn.statusCode == 400) {

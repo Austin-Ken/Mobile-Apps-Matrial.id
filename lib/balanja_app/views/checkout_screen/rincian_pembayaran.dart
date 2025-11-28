@@ -7,7 +7,7 @@ class RincianPembayaran extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: dark,
       width: MediaQuery.of(context).size.width,
       margin: const EdgeInsets.only(bottom: 73.0),
       padding: const EdgeInsets.all(12.0),
@@ -22,15 +22,10 @@ class RincianPembayaran extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(width: 6.0),
-              Text(
-                "Rincian Pembayaran",
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium!.apply(color: Colors.black87),
-              ),
+              Text("Rincian Pembayaran"),
             ],
           ),
-          Divider(color: Colors.grey[200], thickness: 2.0),
+          Divider(color: Colors.grey[800], thickness: 2.0),
           GetBuilder<CheckoutController>(
             init: CheckoutController(),
             builder: (c) {
@@ -38,21 +33,13 @@ class RincianPembayaran extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    'Subtotal untuk produk',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.apply(color: Colors.grey[700]),
-                  ),
+                  Text('Subtotal untuk produk'),
                   Obx(
                     () => Text(
                       // ignore: unrelated_type_equality_checks
                       c.totalHarga == 0
                           ? toCurrency(varian!.harga!)
                           : toCurrency(c.totalHarga.toInt()),
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyLarge?.apply(color: Colors.black87),
                     ),
                   ),
                 ],
@@ -62,40 +49,14 @@ class RincianPembayaran extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                'Subtotal pengiriman',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.apply(color: Colors.grey[700]),
-              ),
-              Text(
-                'Rp. 6.000',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.apply(color: Colors.black87),
-              ),
-            ],
+            children: [Text('Subtotal pengiriman'), Text('Rp. 6.000')],
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                'Biaya layanan',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.apply(color: Colors.grey[700]),
-              ),
-              Text(
-                'Rp. 1.000',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.apply(color: Colors.black87),
-              ),
-            ],
+            children: [Text('Biaya layanan'), Text('Rp. 1.000')],
           ),
-          Divider(color: Colors.grey[200], thickness: 1.0),
+          Divider(color: Colors.grey[800], thickness: 1.0),
           GetBuilder<CheckoutController>(
             init: CheckoutController(),
             builder: (c) {
@@ -103,12 +64,7 @@ class RincianPembayaran extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    'Total',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.apply(color: Colors.grey[700]),
-                  ),
+                  Text('Total'),
                   Obx(
                     () => Text(
                       // ignore: unrelated_type_equality_checks

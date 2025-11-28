@@ -59,7 +59,7 @@ class _ProductScreenState extends State<ProductScreen> {
                             fit: BoxFit.cover,
                           )
                         else
-                          widget.produk.photo![0].path == null
+                          widget.produk.photo!.isEmpty
                               ? Image.network(
                                   'https://removal.ai/wp-content/uploads/2021/02/no-img.png',
                                   height: 350,
@@ -138,7 +138,9 @@ class _ProductScreenState extends State<ProductScreen> {
                                     child: IconButton(
                                       onPressed: () {},
                                       icon: const Icon(Icons.share),
-                                      color: Theme.of(context).colorScheme.primary,
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.primary,
                                       alignment: Alignment.centerRight,
                                       iconSize: 20,
                                     ),
@@ -173,12 +175,10 @@ class _ProductScreenState extends State<ProductScreen> {
               ),
               decoration: BoxDecoration(
                 color: dark,
-                border: Border(
-                  top: BorderSide(color: dark2, width: 1.5),
-                ),
+                border: Border(top: BorderSide(color: dark2, width: 1.5)),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
                     onPressed: () {
@@ -190,53 +190,60 @@ class _ProductScreenState extends State<ProductScreen> {
                       child: Image.asset('assets/icon-wa.png'),
                     ),
                   ),
-                  SizedBox(
-                    height: 45,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15.0),
-                          side: BorderSide(
-                            color: Theme.of(context).colorScheme.primary,
-                            width: 1.5,
+                  Row(
+                    children: [
+                      SizedBox(
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15.0),
+                              side: BorderSide(
+                                color: Theme.of(context).colorScheme.primary,
+                                width: 1.5,
+                              ),
+                            ),
+                          ),
+                          onPressed: () {
+                            beliSekarang();
+                          },
+                          child: Text(
+                            'Keranjang',
+                            style: Theme.of(context).textTheme.bodyMedium!
+                                .apply(
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
                           ),
                         ),
                       ),
-                      onPressed: () {
-                        beliSekarang();
-                      },
-                      child: Text(
-                        'Keranjang',
-                        style: Theme.of(context).textTheme.bodyMedium!.apply(
-                          color: Theme.of(context).colorScheme.primary,
+                      SizedBox(width: 7),
+                      SizedBox(
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.primary,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15.0),
+                            ),
+                          ),
+                          onPressed: () {
+                            beliSekarang();
+                          },
+                          child: Text(
+                            'Beli Sekarang',
+                            style: GoogleFonts.montserrat(
+                              fontSize: 14,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 45,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15.0),
-                        ),
-                      ),
-                      onPressed: () {
-                        beliSekarang();
-                      },
-                      child: Text(
-                        'Beli Sekarang',
-                        style: GoogleFonts.montserrat(
-                          fontSize: 14,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
+                    ],
                   ),
                 ],
               ),
@@ -354,18 +361,21 @@ class _ProductScreenState extends State<ProductScreen> {
                                                     .jumlah ==
                                                 0
                                             ? InkWell(
-                                              onTap: () {
-                                                c.changeSelect(index);
-                                              },
-                                              child: Card(
+                                                onTap: () {
+                                                  c.changeSelect(index);
+                                                },
+                                                child: Card(
                                                   color: c.select == index
                                                       ? primary
                                                       : dark,
-                                                  surfaceTintColor: Colors.white,
+                                                  surfaceTintColor:
+                                                      Colors.white,
                                                   elevation: 0,
                                                   shape: RoundedRectangleBorder(
                                                     borderRadius:
-                                                        BorderRadius.circular(5),
+                                                        BorderRadius.circular(
+                                                          5,
+                                                        ),
                                                     side: BorderSide(
                                                       color: c.select == index
                                                           ? primary
@@ -403,7 +413,9 @@ class _ProductScreenState extends State<ProductScreen> {
                                                             fit: BoxFit.cover,
                                                           ),
                                                         ),
-                                                        const SizedBox(width: 10),
+                                                        const SizedBox(
+                                                          width: 10,
+                                                        ),
                                                         Padding(
                                                           padding:
                                                               const EdgeInsets.only(
@@ -416,26 +428,26 @@ class _ProductScreenState extends State<ProductScreen> {
                                                                 .barang!
                                                                 .varian!,
                                                             softWrap: true,
-                                                            style:
-                                                                TextStyle(
-                                                                  fontSize: 12,
-                                                                  color: Colors.white,
-                                                                ),
+                                                            style: TextStyle(
+                                                              fontSize: 12,
+                                                              color:
+                                                                  Colors.white,
+                                                            ),
                                                           ),
                                                         ),
                                                       ],
                                                     ),
                                                   ),
                                                 ),
-                                            )
+                                              )
                                             : InkWell(
                                                 onTap: () {
                                                   c.changeSelect(index);
                                                 },
                                                 child: Card(
                                                   color: c.select == index
-                                                      ? Colors.green[100]
-                                                      : Colors.white,
+                                                      ? primary
+                                                      : dark,
                                                   surfaceTintColor:
                                                       Colors.white,
                                                   elevation: 0,
@@ -446,7 +458,7 @@ class _ProductScreenState extends State<ProductScreen> {
                                                         ),
                                                     side: BorderSide(
                                                       color: c.select == index
-                                                          ? Colors.green
+                                                          ? primary
                                                           : Colors.grey[400]!,
                                                       width: 1,
                                                     ),
@@ -541,7 +553,10 @@ class _ProductScreenState extends State<ProductScreen> {
                           if (c.select == null) {
                             EasyLoading.showToast('Pilih Varian');
                           } else {
-                            if (widget.produk.varianBarang![c.select!].jumlah == //validator stok
+                            if (widget
+                                    .produk
+                                    .varianBarang![c.select!]
+                                    .jumlah == //validator stok
                                 0) {
                               EasyLoading.showToast('Stok tidak tersedia');
                             } else {

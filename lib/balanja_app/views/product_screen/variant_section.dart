@@ -102,23 +102,27 @@ class VariantSection extends StatelessWidget {
                         scrollDirection: Axis.horizontal,
                         itemCount: produk!.varianBarang!.length + 1,
                         itemBuilder: (context, index) {
-                          final int idx = index + 1;
-                          return idx != (produk!.varianBarang!.length + 1)
-                              ? VariantCardVertical(
-                                  namaVarian: produk!
-                                      .varianBarang![index]
-                                      .barang!
-                                      .varian!,
-                                  photoVarian: produk!
-                                      .varianBarang![index]
-                                      .barang!
-                                      .photo![0]
-                                      .path
-                                      .toString(),
-                                  index: index,
-                                  stok: produk!.varianBarang![index].jumlah!,
-                                )
-                              : const SizedBox();
+                          // Jika index adalah elemen tambahan
+                          if (index == produk!.varianBarang!.length) {
+                            return const SizedBox(width: 10);
+                          }
+
+                          // Jika index valid
+                          final photoList =
+                              produk!.varianBarang![index].barang!.photo;
+
+                          return VariantCardVertical(
+                            namaVarian:
+                                produk!.varianBarang![index].barang!.varian!,
+                            photoVarian:
+                                (photoList != null &&
+                                    photoList.isNotEmpty &&
+                                    photoList[0].path != null)
+                                ? photoList[0].path.toString()
+                                : "https://removal.ai/wp-content/uploads/2021/02/no-img.png",
+                            index: index,
+                            stok: produk!.varianBarang![index].jumlah!,
+                          );
                         },
                       ),
                     ),

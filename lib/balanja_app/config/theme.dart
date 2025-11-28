@@ -2,72 +2,89 @@ import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 
 ThemeData defaultTheme(BuildContext context) {
   return ThemeData(
-    scaffoldBackgroundColor: const Color.fromARGB(255, 25, 25, 25),
+    brightness: Brightness.dark, // <-- WAJIB agar dianggap dark mode
+    scaffoldBackgroundColor: const Color.fromARGB(255, 18, 18, 18),
+
+    // ===== INPUT TEXTFIELD =====
     inputDecorationTheme: InputDecorationTheme(
-      hintStyle: const TextStyle(fontWeight: FontWeight.normal),
+      hintStyle: const TextStyle(
+        fontWeight: FontWeight.normal,
+        color: Colors.white70, // warna hint lebih soft
+      ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10.0),
-        borderSide: BorderSide(color: Colors.grey[600]!, width: 1.0),
+        borderSide: BorderSide(color: Colors.grey[700]!, width: 1.0),
       ),
-      // counterStyle: const TextStyle(
-      //     fontSize: 11.0, fontWeight: FontWeight.w300, color: Colors.black54),
-      outlineBorder: BorderSide(color: Colors.grey[600]!, width: 1.0),
+      outlineBorder: BorderSide(color: Colors.grey[700]!, width: 1.0),
       contentPadding: const EdgeInsets.symmetric(horizontal: 10.0),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.0),
-        borderSide: BorderSide(color: HexColor('#1A75BB'), width: 1.5),
+
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: Colors.grey[800]!, width: 1.5),
       ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.0),
-        borderSide: const BorderSide(color: Colors.red, width: 1.0),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(color: primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10.0),
         borderSide: const BorderSide(color: Colors.red, width: 1.0),
       ),
-      enabledBorder: OutlineInputBorder(
-        borderSide: const BorderSide(width: 1.5, color: Colors.black12),
-        borderRadius: BorderRadius.circular(15),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10.0),
+        borderSide: const BorderSide(color: Colors.red, width: 1.0),
       ),
     ),
+
+    // ===== APPBAR =====
     appBarTheme: AppBarTheme(
-      elevation: 0,
-      backgroundColor: HexColor('#1A75BB'),
-      titleTextStyle: const TextStyle(
+      titleTextStyle: GoogleFonts.montserrat(
         fontSize: 18,
         fontWeight: FontWeight.w500,
+        color: Colors.white,
       ),
     ),
+
+    // ===== BUTTON =====
     buttonTheme: ButtonThemeData(
-      buttonColor: HexColor('#1A75BB'),
+      buttonColor: primary,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
     ),
-    colorScheme: ColorScheme.fromSwatch().copyWith(
+
+    // ===== COLOR SCHEME =====
+    colorScheme: ColorScheme.dark().copyWith(
       primary: HexColor('B9975B'),
       secondary: HexColor('#3453B7'),
+      surface: const Color(0xFF1F1F1F),
+      onSurface: Colors.white,
     ),
+
+    // ===== TEXT THEME =====
     textTheme: TextTheme(
       titleLarge: GoogleFonts.montserrat(
         fontSize: 21,
         fontWeight: FontWeight.w700,
+        color: Colors.white,
       ),
-      // titleMedium:
-      //     GoogleFonts.montserrat(fontSize: 19, fontWeight: FontWeight.w700),
       titleSmall: GoogleFonts.montserrat(
         fontSize: 16,
         fontWeight: FontWeight.w600,
+        color: Colors.white,
       ),
       bodyLarge: GoogleFonts.montserrat(
         fontSize: 15,
         fontWeight: FontWeight.w500,
+        color: Colors.white,
       ),
       bodyMedium: GoogleFonts.montserrat(
         fontSize: 14,
         fontWeight: FontWeight.w500,
+        color: Colors.white70,
       ),
       bodySmall: GoogleFonts.montserrat(
         fontSize: 12,
         fontWeight: FontWeight.w400,
+        color: Colors.white60,
       ),
     ),
   );

@@ -9,15 +9,10 @@ class MetodePembayaranScreen extends StatelessWidget {
     final CheckoutController controller = Get.put(CheckoutController());
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         shadowColor: Colors.black38,
         elevation: 3,
         centerTitle: true,
-        title: Text(
-          'Metode Pembayaran',
-          style: GoogleFonts.montserrat(color: Colors.black),
-        ),
+        title: Text('Metode Pembayaran'),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini
         ),
@@ -228,11 +223,10 @@ class MetodePembayaranScreen extends StatelessWidget {
             Text('COD', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 5),
             Card(
-              color: Colors.white,
-              surfaceTintColor: Colors.white,
+              color: dark,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                side: BorderSide(color: Colors.grey[300]!, width: 1.2),
+                side: BorderSide(color: Colors.grey[800]!, width: 1.2),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: ListTile(

@@ -83,8 +83,6 @@ showErrorDialog(String message) {
     barrierDismissible: false,
     barrierColor: Colors.black.withOpacity(0.2),
     AlertDialog(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
       title: const Text('Login Gagal!'),
       content: Text(message),
       actions: [

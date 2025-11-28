@@ -46,9 +46,7 @@ class AlamatCard extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.all(12.0),
         decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: Colors.grey[300]!, width: 1.0),
-          ),
+          border: Border(bottom: BorderSide(color: dark, width: 1.0)),
         ),
         child: ListTile(
           contentPadding: const EdgeInsets.all(0),
@@ -68,18 +66,10 @@ class AlamatCard extends StatelessWidget {
                 maxLines: 2,
                 softWrap: true,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.apply(color: Colors.black87),
               ),
             ],
           ),
-          subtitle: Text(
-            alamat,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.apply(color: Colors.black87),
-          ),
+          subtitle: Text(alamat),
           trailing: Container(
             width: MediaQuery.of(context).size.width / 11.0,
             alignment: Alignment.topRight,

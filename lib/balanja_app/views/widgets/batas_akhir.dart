@@ -10,13 +10,7 @@ class BatasAkhir extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       alignment: Alignment.center,
       margin: const EdgeInsets.only(bottom: 20.0, top: 12.0),
-      child: Text(
-        'Tidak ada $customName lainnya',
-        textAlign: TextAlign.center,
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.apply(color: Colors.black54),
-      ),
+      child: Text('Tidak ada $customName lainnya', textAlign: TextAlign.center),
     );
   }
 }

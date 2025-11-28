@@ -8,11 +8,10 @@ class CardTransferBank extends StatelessWidget {
   Widget build(BuildContext context) {
     final CheckoutController controller = Get.put(CheckoutController());
     return Card(
-      color: Colors.white,
-      surfaceTintColor: Colors.white,
+      color: dark,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Colors.grey[300]!, width: 1.2),
+        side: BorderSide(color: Colors.grey[800]!, width: 1.2),
         borderRadius: BorderRadius.circular(10),
       ),
       child: ListTile(

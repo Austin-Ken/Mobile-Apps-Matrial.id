@@ -8,7 +8,7 @@ class ProdukController extends GetConnect {
       final String tokens = GetStorage().read('tokens');
       if (GetStorage().read('id_toko') == null) {
         final conn = await get(
-          '${Base.url}/v1/toko-penyimpanan-public?harga=retail&start=0&length=6&order=desc&show_as_product=1',
+          '${Base.url}/v1/toko-penyimpanan-public?search=&harga=retail&start=0&length=10&order=desc&show_as_product=1',
           headers: {
             'secret':
                 'aKndsan23928h98hKJbkjwlKHD9dsbjwiobqUJGHBDWHvkHSJQUBSQOPSAJHVwoihdapq',

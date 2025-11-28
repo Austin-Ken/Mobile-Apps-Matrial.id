@@ -45,19 +45,12 @@ class VariantCardVertical extends StatelessWidget {
                   topLeft: Radius.circular(10.0),
                   topRight: Radius.circular(10.0),
                 ),
-                child: photoVarian == 'null'
-                    ? Image.network(
-                        'https://removal.ai/wp-content/uploads/2021/02/no-img.png',
-                        height: 70,
-                        width: 90,
-                        fit: BoxFit.cover,
-                      )
-                    : Image.network(
-                        photoVarian,
-                        height: 70,
-                        width: 90,
-                        fit: BoxFit.cover,
-                      ),
+                child: Image.network(
+                  photoVarian,
+                  height: 70,
+                  width: 90,
+                  fit: BoxFit.cover,
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 4.0, right: 6.0, left: 6.0),
@@ -76,10 +69,7 @@ class VariantCardVertical extends StatelessWidget {
                       softWrap: true,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.white,
-                      ),
+                      style: TextStyle(fontSize: 12, color: Colors.white),
                     ),
                   ],
                 ),

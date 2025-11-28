@@ -32,7 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Center(
                     child: SizedBox(
                       height: 200,
-                      child: Image.asset('assets/balanja-logo-icon.jpg'),
+                      child: Image.asset('assets/icon-matrial.png'),
                     ),
                   ),
                 ),
@@ -40,16 +40,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   'Masuk',
                   style: GoogleFonts.poppins(
                     fontSize: 25,
-                    color: Colors.black,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
-                  'Silahkan login di Balanja',
-                  style: GoogleFonts.poppins(
-                    color: Colors.black,
-                    fontWeight: FontWeight.normal,
-                  ),
+                  'Silahkan login di matrial.id',
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.normal),
                 ),
                 const SizedBox(height: 10),
                 Container(
@@ -61,7 +57,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   // width: size.width * 0.8,
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
+                    color: dark2,
                     borderRadius: BorderRadius.circular(29),
                   ),
                   child: TextFormField(
@@ -109,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   // width: size.width * 0.8,
                   decoration: BoxDecoration(
-                    color: Colors.grey[200],
+                    color: dark2,
                     borderRadius: BorderRadius.circular(29),
                   ),
                   child: TextFormField(

@@ -20,10 +20,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         shadowColor: Colors.black38,
         elevation: 3,
         centerTitle: true,
-        title: Text(
-          'Checkout',
-          style: GoogleFonts.montserrat(color: textdark),
-        ),
+        title: Text('Checkout', style: GoogleFonts.montserrat(color: textdark)),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini
         ),
@@ -34,7 +31,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           },
         ),
       ),
-      backgroundColor: Colors.grey[200],
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -59,9 +55,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 vertical: 4.0,
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: dark2,
                 border: Border(
-                  top: BorderSide(color: Colors.grey[200]!, width: 1.5),
+                  top: BorderSide(color: Colors.grey[800]!, width: 1.5),
                 ),
               ),
               child: Row(
@@ -77,11 +73,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'Total',
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.apply(color: Colors.grey[600]),
-                            ),
+                            Text('Total'),
                             Obx(
                               () => Text(
                                 // ignore: unrelated_type_equality_checks
@@ -90,8 +82,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                         widget.varian!.harga! + 6000 + 1000,
                                       )
                                     : toCurrency(c.totalBayar.toInt()),
-                                style: Theme.of(context).textTheme.titleSmall
-                                    ?.apply(color: Colors.black87),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20,
+                                  color: primary,
+                                ),
                               ),
                             ),
                           ],
@@ -129,7 +124,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 totalBayarApi = c.totalBayarCheckout.toInt();
                               }
 
-                              CheckoutServiceController().checkout(
+                              CheckoutService().checkout(
                                 memberId: GetStorage().read('member_id'),
                                 nama: GetStorage()
                                     .read('nama_lengkap')
@@ -151,7 +146,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             }
                           },
                           child: Text(
-                            'Buat Pesan',
+                            'Checkout',
                             style: Theme.of(
                               context,
                             ).textTheme.bodyLarge!.apply(color: Colors.white),

@@ -12,7 +12,7 @@ class CardSemuaProduk extends StatelessWidget {
       color: dark,
       surfaceTintColor: dark,
       elevation: 0,
-      shadowColor: Colors.black45,
+      shadowColor: Colors.black87,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
         side: BorderSide(color: dark),
@@ -30,16 +30,16 @@ class CardSemuaProduk extends StatelessWidget {
                 topLeft: Radius.circular(10.0),
                 topRight: Radius.circular(10.0),
               ),
-              child: produk.photo![0].path == null
+              child: produk.photo!.isEmpty
                   ? Image.network(
                       'https://removal.ai/wp-content/uploads/2021/02/no-img.png',
-                      height: 150,
+                      height: 135,
                       width: double.infinity,
                       fit: BoxFit.cover,
                     )
                   : Image.network(
                       produk.photo![0].path.toString(),
-                      height: 150,
+                      height: 135,
                       width: double.infinity,
                       fit: BoxFit.cover,
                     ),
@@ -73,10 +73,7 @@ class CardSemuaProduk extends StatelessWidget {
                       softWrap: true,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: textdark,
-                      ),
+                      style: TextStyle(fontSize: 11, color: textdark),
                     ),
                   ),
                 ],

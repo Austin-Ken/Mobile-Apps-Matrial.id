@@ -13,22 +13,18 @@ class AlamatScreen extends StatelessWidget {
   TextEditingController catatan = TextEditingController();
   TextEditingController lat = TextEditingController();
   TextEditingController long = TextEditingController();
+  TextEditingController kodepos = TextEditingController();
   final GlobalKey<FormState> form = GlobalKey<FormState>();
-  AlamatScreen({Key? key}) : super(key: key);
+  AlamatScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         shadowColor: Colors.black38,
         elevation: 3,
         centerTitle: true,
-        title: Text(
-          'Alamat Baru',
-          style: GoogleFonts.montserrat(color: Colors.black),
-        ),
+        title: Text('Alamat Baru', style: GoogleFonts.montserrat()),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini
         ),
@@ -45,10 +41,7 @@ class AlamatScreen extends StatelessWidget {
           child: ListView(
             children: [
               const SizedBox(height: 10),
-              const Text(
-                'KONTAK',
-                style: TextStyle(color: Colors.black54, fontSize: 12),
-              ),
+              const Text('KONTAK', style: TextStyle(fontSize: 12)),
               const SizedBox(height: 10),
               SizedBox(
                 height: 50,
@@ -59,21 +52,10 @@ class AlamatScreen extends StatelessWidget {
                       padding: EdgeInsets.only(left: 8),
                       child: Text(
                         'Nama Lengkap',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
+                        style: TextStyle(fontSize: 14),
                       ),
                     ),
                     fillColor: primary,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
                   ),
                 ),
               ),
@@ -89,31 +71,14 @@ class AlamatScreen extends StatelessWidget {
                   decoration: InputDecoration(
                     label: const Padding(
                       padding: EdgeInsets.only(left: 8),
-                      child: Text(
-                        'Nomor HP',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
-                      ),
+                      child: Text('Nomor HP', style: TextStyle(fontSize: 14)),
                     ),
                     fillColor: primary,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
                   ),
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
-                'ALAMAT',
-                style: TextStyle(color: Colors.black54, fontSize: 12),
-              ),
+              const Text('ALAMAT', style: TextStyle(fontSize: 12)),
               const SizedBox(height: 10),
               SizedBox(
                 height: 50,
@@ -125,24 +90,42 @@ class AlamatScreen extends StatelessWidget {
                       padding: EdgeInsets.only(left: 8),
                       child: Text(
                         'Label Alamat',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
+                        style: TextStyle(fontSize: 14),
                       ),
                     ),
                     fillColor: primary,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
                   ),
                 ),
               ),
+              const SizedBox(height: 10),
+              Obx(
+                () => DropdownButtonFormField<String>(
+                  decoration: const InputDecoration(
+                    labelText: "Jenis Kelamin",
+                    border: OutlineInputBorder(),
+                  ),
+
+                  value: alamatController.selectedGender.value.isEmpty
+                      ? null
+                      : alamatController.selectedGender.value,
+
+                  hint: const Text("Pilih jenis kelamin"),
+
+                  items: alamatController.genderList.map((String value) {
+                    return DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(value),
+                    );
+                  }).toList(),
+
+                  onChanged: (value) {
+                    if (value != null) {
+                      alamatController.setGender(value);
+                    }
+                  },
+                ),
+              ),
+
               const SizedBox(height: 10),
               Obx(() {
                 return DropdownSearch<Province>(
@@ -151,18 +134,6 @@ class AlamatScreen extends StatelessWidget {
                       labelText: "Provinsi",
                       hintText: "Pilih Provinsi",
                       filled: true,
-                      fillColor: Colors.white,
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(width: 1.5, color: primary),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          width: 1.5,
-                          color: Colors.black12,
-                        ),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
                     ),
                   ),
                   popupProps: PopupProps.bottomSheet(
@@ -176,7 +147,7 @@ class AlamatScreen extends StatelessWidget {
                       ),
                     ),
                     containerBuilder: (ctx, popupWidget) {
-                      return Container(color: Colors.white, child: popupWidget);
+                      return Container(color: dark2, child: popupWidget);
                     },
                   ),
                   items: alamatController.provinces.toList(),
@@ -194,18 +165,6 @@ class AlamatScreen extends StatelessWidget {
                       labelText: "Kab/Kot",
                       hintText: "Pilih Kab/Kot",
                       filled: true,
-                      fillColor: Colors.white,
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(width: 1.5, color: primary),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          width: 1.5,
-                          color: Colors.black12,
-                        ),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
                     ),
                   ),
                   popupProps: PopupProps.bottomSheet(
@@ -219,7 +178,7 @@ class AlamatScreen extends StatelessWidget {
                       ),
                     ),
                     containerBuilder: (ctx, popupWidget) {
-                      return Container(color: Colors.white, child: popupWidget);
+                      return Container(color: dark2, child: popupWidget);
                     },
                   ),
                   items: alamatController.kabkots.toList(),
@@ -237,18 +196,6 @@ class AlamatScreen extends StatelessWidget {
                       labelText: "Kecamatan",
                       hintText: "Pilih Kecamatan",
                       filled: true,
-                      fillColor: Colors.white,
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(width: 1.5, color: primary),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          width: 1.5,
-                          color: Colors.black12,
-                        ),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
                     ),
                   ),
                   popupProps: PopupProps.bottomSheet(
@@ -262,7 +209,7 @@ class AlamatScreen extends StatelessWidget {
                       ),
                     ),
                     containerBuilder: (ctx, popupWidget) {
-                      return Container(color: Colors.white, child: popupWidget);
+                      return Container(color: dark2, child: popupWidget);
                     },
                   ),
                   items: alamatController.kecamatans.toList(),
@@ -280,18 +227,6 @@ class AlamatScreen extends StatelessWidget {
                       labelText: "Kelurahan",
                       hintText: "Pilih Kelurahan",
                       filled: true,
-                      fillColor: Colors.white,
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(width: 1.5, color: primary),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: const BorderSide(
-                          width: 1.5,
-                          color: Colors.black12,
-                        ),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
                     ),
                   ),
                   popupProps: PopupProps.bottomSheet(
@@ -305,7 +240,7 @@ class AlamatScreen extends StatelessWidget {
                       ),
                     ),
                     containerBuilder: (ctx, popupWidget) {
-                      return Container(color: Colors.white, child: popupWidget);
+                      return Container(color: dark2, child: popupWidget);
                     },
                   ),
                   items: alamatController.kelurahans.toList(),
@@ -321,23 +256,9 @@ class AlamatScreen extends StatelessWidget {
                 decoration: InputDecoration(
                   label: const Padding(
                     padding: EdgeInsets.only(left: 8),
-                    child: Text(
-                      'Latitude',
-                      style: TextStyle(color: Colors.black54, fontSize: 14),
-                    ),
+                    child: Text('Latitude', style: TextStyle(fontSize: 14)),
                   ),
                   fillColor: primary,
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1.5, color: primary),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      width: 1.5,
-                      color: Colors.black12,
-                    ),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
                 ),
               ),
               const SizedBox(height: 10),
@@ -346,23 +267,20 @@ class AlamatScreen extends StatelessWidget {
                 decoration: InputDecoration(
                   label: const Padding(
                     padding: EdgeInsets.only(left: 8),
-                    child: Text(
-                      'Longitude',
-                      style: TextStyle(color: Colors.black54, fontSize: 14),
-                    ),
+                    child: Text('Longitude', style: TextStyle(fontSize: 14)),
                   ),
                   fillColor: primary,
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1.5, color: primary),
-                    borderRadius: BorderRadius.circular(15),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextFormField(
+                controller: kodepos,
+                decoration: InputDecoration(
+                  label: const Padding(
+                    padding: EdgeInsets.only(left: 8),
+                    child: Text('Kode POS', style: TextStyle(fontSize: 14)),
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      width: 1.5,
-                      color: Colors.black12,
-                    ),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
+                  fillColor: primary,
                 ),
               ),
               const SizedBox(height: 10),
@@ -375,21 +293,10 @@ class AlamatScreen extends StatelessWidget {
                     padding: EdgeInsets.only(left: 8),
                     child: Text(
                       'Detail Alamat',
-                      style: TextStyle(color: Colors.black54, fontSize: 14),
+                      style: TextStyle(fontSize: 14),
                     ),
                   ),
                   fillColor: primary,
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1.5, color: primary),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      width: 1.5,
-                      color: Colors.black12,
-                    ),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
                 ),
               ),
               const SizedBox(height: 10),
@@ -399,23 +306,9 @@ class AlamatScreen extends StatelessWidget {
                   hintText: 'Catatan (Opsional)',
                   label: const Padding(
                     padding: EdgeInsets.only(left: 8),
-                    child: Text(
-                      'Catatan',
-                      style: TextStyle(color: Colors.black54, fontSize: 14),
-                    ),
+                    child: Text('Catatan', style: TextStyle(fontSize: 14)),
                   ),
                   fillColor: primary,
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(width: 1.5, color: primary),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      width: 1.5,
-                      color: Colors.black12,
-                    ),
-                    borderRadius: BorderRadius.circular(15),
-                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -445,6 +338,8 @@ class AlamatScreen extends StatelessWidget {
                       catatan: catatan.text,
                       lat: lat.text,
                       long: long.text,
+                      kodepos: kodepos.text,
+                      jenisKelamin: '',
                     );
                   },
                   child: Text(

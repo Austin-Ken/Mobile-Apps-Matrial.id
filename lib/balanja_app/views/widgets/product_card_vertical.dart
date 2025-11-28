@@ -70,10 +70,7 @@ class ProductCardVertical extends StatelessWidget {
                       softWrap: true,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: textdark,
-                      ),
+                      style: TextStyle(fontSize: 11, color: textdark),
                     ),
                   ),
                 ],

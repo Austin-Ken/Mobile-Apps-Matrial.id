@@ -6,7 +6,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: dark,
       body: GetBuilder<SplashController>(
         init: SplashController(),
         builder: (s) {
@@ -14,7 +14,7 @@ class SplashScreen extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
               child: Image.asset(
-                'assets/balanja-logo-icon.jpg',
+                'assets/icon-matrial.png',
                 fit: BoxFit.cover,
                 width: MediaQuery.of(context).size.width / 2.0,
               ),

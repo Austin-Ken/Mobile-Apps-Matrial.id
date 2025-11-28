@@ -2,9 +2,8 @@ import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 import 'package:mobile_balanja_id/balanja_app/views/notifikasi_screen/screen.dart';
 import 'package:mobile_balanja_id/balanja_app/views/profile_screen/screen.dart';
 
-
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +28,7 @@ class HomeScreen extends StatelessWidget {
                 height: 110,
                 width: 160,
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                    left: 5,
-                  ),
+                  padding: const EdgeInsets.only(left: 5),
                   child: Image.asset(
                     'assets/matrial.id-barbg.png',
                     fit: BoxFit.contain,
@@ -47,10 +44,7 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 IconButton(
-                  icon: Icon(
-                    Icons.person_outline_outlined,
-                    color: primary,
-                  ),
+                  icon: Icon(Icons.person_outline_outlined, color: primary),
                   onPressed: () {
                     Get.to(const ProfileScreen());
                   },
@@ -83,7 +77,9 @@ class HomeScreen extends StatelessWidget {
                               ),
                               border: InputBorder.none,
                               contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 10),
+                                vertical: 8,
+                                horizontal: 10,
+                              ),
                             ),
                           ),
                         ),
@@ -96,14 +92,8 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           child: IconButton(
-                            icon: Icon(
-                              Icons.search,
-                              color: dark,
-                              size: 24,
-                            ),
-                            onPressed: () {
-
-                            },
+                            icon: Icon(Icons.search, color: dark, size: 24),
+                            onPressed: () {},
                           ),
                         ),
                       ],
@@ -158,7 +148,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
 
 Future<void> loadToko() async {
   await Future.delayed(const Duration(seconds: 1));

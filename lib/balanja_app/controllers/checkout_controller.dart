@@ -1,4 +1,5 @@
 import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
+import 'package:mobile_balanja_id/balanja_app/services/checkout_service.dart';
 
 class CheckoutController extends GetxController {
   RxInt quantity = 1.obs;
@@ -109,12 +110,6 @@ class CheckoutController extends GetxController {
     update();
   }
 
-  @override
-  void onInit() async {
-    // inisialState();
-    super.onInit();
-  }
-
   void increment(int harga) {
     quantity.value++;
     totalHarga.value = harga * quantity.value;
@@ -129,5 +124,122 @@ class CheckoutController extends GetxController {
       totalBayar.value = totalHarga.value + subtotalPengiriman + biayaLayanan;
       totalBayarCheckout.value = totalHarga.value + biayaLayanan;
     }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+
+    loadProduk(); // load pertama
+    initScrollListener(); // lazy load
+  }
+
+  //TAMBAH PRODUK
+  RxList produkList = [].obs;
+
+  RxBool isLoading = false.obs;
+  RxBool isMoreLoading = false.obs;
+
+  int length = 9; // jumlah data per load
+  int start = 0; // offset untuk lazyload
+
+  String token = "";
+
+  ScrollController scrollC = ScrollController();
+
+  void initScrollListener() {
+    scrollC.addListener(() {
+      if (scrollC.position.pixels == scrollC.position.maxScrollExtent) {
+        loadMore();
+      }
+    });
+  }
+
+  Future<void> loadProduk() async {
+    isLoading.value = true;
+
+    final params = {
+      "harga": "retail",
+      "show_as_product": "1",
+      "length": length.toString(),
+      "start": start.toString(),
+    };
+
+    try {
+      final res = await CheckoutService().pilihProduk(params);
+
+      if (res.statusCode == 200) {
+        produkList.assignAll(res.body['data']);
+      }
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> loadMore() async {
+    if (isMoreLoading.value) return;
+
+    isMoreLoading.value = true;
+    start += length;
+
+    final params = {
+      "harga": "retail",
+      "show_as_product": "1",
+      "length": length.toString(),
+      "start": start.toString(),
+    };
+
+    try {
+      final res = await CheckoutService().pilihProduk(params);
+
+      if (res.statusCode == 200) {
+        final newData = res.body['data'];
+        if (newData != null && newData.length > 0) {
+          produkList.addAll(newData);
+        }
+      }
+    } finally {
+      isMoreLoading.value = false;
+    }
+  }
+
+  // List produk terpilih
+  RxList<Map<String, dynamic>> selectedProduk = <Map<String, dynamic>>[].obs;
+
+  // Qty untuk tiap produk (gunakan id sebagai key)
+  RxMap<int, int> qtyPerProduk = <int, int>{}.obs;
+
+  void addProduct(Map<String, dynamic> produk) {
+    selectedProduk.add(produk);
+    qtyPerProduk[produk['id']] = 1;
+    update();
+  }
+
+  /// SET QTY
+  void incrementQty(int index) {
+    qtyPerProduk[index] = (qtyPerProduk[index] ?? 0) + 1;
+    update();
+  }
+
+  void decrementQty(int index) {
+    if ((qtyPerProduk[index] ?? 0) > 0) {
+      qtyPerProduk[index] = qtyPerProduk[index]! - 1;
+      update();
+    }
+  }
+
+  /// SIMPAN PRODUK YANG DIPILIH
+  void simpanProdukTerpilih() {
+    selectedProduk.clear();
+
+    for (var i = 0; i < produkList.length; i++) {
+      int qty = qtyPerProduk[i] ?? 0;
+      if (qty > 0) {
+        selectedProduk.add({"produk": produkList[i], "qty": qty});
+      }
+    }
+
+    print("Produk tersimpan: $selectedProduk");
+    Get.back(); // kembali ke halaman sebelumnya
   }
 }

@@ -22,15 +22,10 @@ class _GantiKurirScreenState extends State<GantiKurirScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         shadowColor: Colors.black38,
         elevation: 3,
         centerTitle: true,
-        title: Text(
-          'Opsi Pengiriman',
-          style: GoogleFonts.montserrat(color: Colors.black),
-        ),
+        title: Text('Opsi Pengiriman'),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini
         ),

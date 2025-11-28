@@ -1,7 +1,7 @@
 import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({Key? key}) : super(key: key);
+  const RegisterScreen({super.key});
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -22,14 +22,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         shadowColor: Colors.black38,
         elevation: 1,
-        title: Text(
-          'Register Balanja',
-          style: GoogleFonts.montserrat(color: Colors.black),
-        ),
+        title: Text('Register Balanja', style: GoogleFonts.montserrat()),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini
         ),
@@ -45,14 +40,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 'Daftar',
                 style: GoogleFonts.montserrat(
                   fontSize: 20,
-                  color: Colors.black,
+
                   fontWeight: FontWeight.bold,
                 ),
               ),
               Text(
                 'Lengkapi Form dibawah ini',
                 style: GoogleFonts.montserrat(
-                  color: Colors.black87,
                   fontSize: 13,
                   fontWeight: FontWeight.normal,
                 ),
@@ -67,21 +61,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       padding: EdgeInsets.only(left: 8),
                       child: Text(
                         'Nama Lengkap',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
+                        style: TextStyle(fontSize: 14),
                       ),
                     ),
                     fillColor: primary,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
                   ),
                 ),
               ),
@@ -97,23 +80,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: InputDecoration(
                     label: const Padding(
                       padding: EdgeInsets.only(left: 8),
-                      child: Text(
-                        'Nomor HP',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
-                      ),
+                      child: Text('Nomor HP', style: TextStyle(fontSize: 14)),
                     ),
                     fillColor: primary,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
                   ),
                 ),
               ),
@@ -125,23 +94,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: InputDecoration(
                     label: const Padding(
                       padding: EdgeInsets.only(left: 8),
-                      child: Text(
-                        'Email',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
-                      ),
+                      child: Text('Email', style: TextStyle(fontSize: 14)),
                     ),
                     fillColor: primary,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
                   ),
                 ),
               ),
@@ -170,21 +125,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     fillColor: primary,
                     label: const Padding(
                       padding: EdgeInsets.only(left: 8),
-                      child: Text(
-                        'Password',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
+                      child: Text('Password', style: TextStyle(fontSize: 14)),
                     ),
                   ),
                 ),
@@ -216,19 +157,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       padding: EdgeInsets.only(left: 8),
                       child: Text(
                         'Konfirmasi Password',
-                        style: TextStyle(color: Colors.black54, fontSize: 14),
+                        style: TextStyle(fontSize: 14),
                       ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(width: 1.5, color: primary),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(
-                        width: 1.5,
-                        color: Colors.black12,
-                      ),
-                      borderRadius: BorderRadius.circular(15),
                     ),
                   ),
                 ),

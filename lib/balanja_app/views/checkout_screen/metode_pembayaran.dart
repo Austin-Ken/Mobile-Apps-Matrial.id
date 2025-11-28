@@ -7,7 +7,7 @@ class MetodePembayaran extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: dark,
       width: MediaQuery.of(context).size.width,
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12.0),
@@ -22,43 +22,46 @@ class MetodePembayaran extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(width: 6.0),
-              Text(
-                "Metode Pembayaran",
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium!.apply(color: Colors.black87),
-              ),
+              Text("Metode Pembayaran"),
             ],
           ),
-          Divider(color: Colors.grey[200], thickness: 2.0),
+          Divider(color: Colors.grey[800], thickness: 2.0),
           GetBuilder<CheckoutController>(
             init: CheckoutController(),
             builder: (metodeController) {
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    metodeController.judul != null
-                        ? metodeController.judul.toString()
-                        : 'Metode Pembayaran',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.apply(color: Colors.grey[600]),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        metodeController.judul != null
+                            ? metodeController.judul.toString()
+                            : 'Metode Pembayaran',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.apply(color: Colors.grey[600]),
+                      ),
+                      Text(
+                        metodeController.metode != null
+                            ? metodeController.metode.toString()
+                            : 'Pilih',
+                      ),
+                    ],
                   ),
                   Text(
-                    metodeController.metode != null
-                        ? metodeController.metode.toString()
-                        : 'Pilih',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.apply(color: Colors.black87),
+                    metodeController.noRekening != null
+                        ? 'No Rekening : ${metodeController.noRekening.toString()}'
+                        : '-',
+                    style: TextStyle(fontSize: 15),
                   ),
                 ],
               );
             },
           ),
-          Divider(color: Colors.grey[200], thickness: 1.0),
+          Divider(color: Colors.grey[800], thickness: 1.0),
           GetBuilder<CheckoutController>(
             init: CheckoutController(),
             builder: (metodeController) {
@@ -66,17 +69,7 @@ class MetodePembayaran extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Flexible(
-                    flex: 2,
-                    child: Text(
-                      metodeController.noRekening != null
-                          ? 'No Rekening : ${metodeController.noRekening.toString()}'
-                          : '-',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodySmall?.apply(color: Colors.black87),
-                    ),
-                  ),
+                  Flexible(flex: 2, child: SizedBox()),
                   Flexible(
                     flex: 1,
                     child: TextButton(

@@ -1,6 +1,8 @@
 import 'package:mobile_balanja_id/balanja_app/global_resource.dart';
 import 'package:mobile_balanja_id/balanja_app/views/alamat_screen/screen.dart';
 import 'package:mobile_balanja_id/balanja_app/controllers/ganti_alamat_controller.dart';
+import 'package:mobile_balanja_id/expreship_app/helpers/constant.dart'
+    hide primary;
 import '../widgets/batas_akhir.dart';
 import 'alamat_card.dart';
 
@@ -27,15 +29,10 @@ class _GantiAlamatScreenState extends State<GantiAlamatScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         shadowColor: Colors.black38,
         elevation: 3,
         // centerTitle: true,
-        title: Text(
-          'Alamat Tujuan',
-          style: GoogleFonts.montserrat(color: Colors.black),
-        ),
+        title: Text('Alamat Tujuan', style: GoogleFonts.montserrat()),
         iconTheme: IconThemeData(
           color: primary, // Ubah warna ikon kembali di sini
         ),
@@ -49,8 +46,11 @@ class _GantiAlamatScreenState extends State<GantiAlamatScreen> {
           Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: TextButton(
-              onPressed: () {
-                Get.to(AlamatScreen(), transition: Transition.rightToLeft);
+              onPressed: () async {
+                final result = await Get.to(() => AlamatScreen());
+                if (result == 'success') {
+                  onRefresh();
+                }
               },
               child: Text(
                 '+ Tambah Baru',
